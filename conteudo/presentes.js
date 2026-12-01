@@ -114,32 +114,11 @@ window.PRESENTES = [
     foto: "imagens/presentes/top-basico-coffee-decote-u.jpg"
   },
   {
-    id: "macacao-flare-motion-botanical", categoria: "fitness",
-    nome: "Macacão Flare Motion Botanical",
-    autor: "", tamanho: "G", cor: "Botanical (verde)",
-    loja: "Avvi", link: "https://www.avvi.com.br/produto/1339/AMC291.Botanical-macacao-flare-motion-botanical/black-friday-2026/",
-    foto: "imagens/presentes/macacao-flare-motion-botanical.jpg"
-  },
-  {
     id: "macaquinho-utility-preto", categoria: "fitness",
     nome: "Macaquinho Utility Preto",
     autor: "", tamanho: "G", cor: "Preto",
     loja: "Avvi", link: "https://www.avvi.com.br/produto/1249/AMQ286.Preto-macaquinho-utility-preto/black-friday-2026/",
     foto: "imagens/presentes/macaquinho-utility-preto.jpg"
-  },
-  {
-    id: "macacao-flame-botanical", categoria: "fitness",
-    nome: "Macacão Flame Botanical",
-    autor: "", tamanho: "G", cor: "Botanical (verde)",
-    loja: "Avvi", link: "https://www.avvi.com.br/produto/1261/AMC287.Botanical-macacao-flame-botanical",
-    foto: "imagens/presentes/macacao-flame-botanical.jpg"
-  },
-  {
-    id: "macaquinho-lunar-flow-coffee", categoria: "fitness",
-    nome: "Macaquinho Lunar Flow Coffee",
-    autor: "", tamanho: "G", cor: "Coffee (marrom)",
-    loja: "Avvi", link: "https://www.avvi.com.br/produto/1167/AMQ260.Coffee-macaquinho-lunar-flow-coffee/black-friday-2026/",
-    foto: "imagens/presentes/macaquinho-lunar-flow-coffee.jpg"
   },
   {
     id: "macaquinho-light-stella-preto", categoria: "fitness",
@@ -154,13 +133,6 @@ window.PRESENTES = [
     autor: "", tamanho: "G", cor: "Preto",
     loja: "Avvi", link: "https://www.avvi.com.br/produto/325/AMQ115.PRETO-macaquinho-smile-preto/black-friday-2026/",
     foto: "imagens/presentes/macaquinho-smile-preto.jpg"
-  },
-  {
-    id: "macacao-viva-coffee", categoria: "fitness",
-    nome: "Macacão Viva Coffee",
-    autor: "", tamanho: "G", cor: "Coffee (marrom)",
-    loja: "Avvi", link: "https://www.avvi.com.br/produto/802/AMC108.Coffee-macacao-viva-coffee/black-friday-2026/",
-    foto: "imagens/presentes/macacao-viva-coffee.jpg"
   },
 
   /* ---------- Make ---------- */
