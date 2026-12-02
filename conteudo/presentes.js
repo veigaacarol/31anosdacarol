@@ -14,6 +14,8 @@
    - loja:      nome da loja (usado pelos leitores de tela no botão Comprar).
    - link:      endereço da página do produto.
    - foto:      a imagem fica na pasta "imagens/presentes".
+   - quantidade: (opcional) quantas pessoas podem dar o mesmo item.
+                Ex.: quantidade: 2 nos gift cards. Sem isso, é 1.
 
    Para adicionar um presente, copie um bloco inteiro { ... }, cole abaixo
    do último da mesma categoria, separe com vírgula e troque os textos.
@@ -22,7 +24,8 @@
 window.CATEGORIAS_PRESENTES = [
   { id: "livros", nome: "Livros" },
   { id: "fitness", nome: "Fitness" },
-  { id: "make", nome: "Make" }
+  { id: "make", nome: "Make" },
+  { id: "giftcard", nome: "Gift card" }
 ];
 
 window.PRESENTES = [
@@ -170,5 +173,39 @@ window.PRESENTES = [
     autor: "", tamanho: "Óleo 15 ml + gloss 4 ml", cor: "Chocolate (gloss)",
     loja: "C&A", link: "https://minhacea.cea.com.br/?lcea=NTY5NDVfNmJiODky",
     foto: "imagens/presentes/kit-ox-science-mari-maria.jpg"
+  },
+
+  /* ---------- Gift card ---------- */
+  {
+    id: "giftcard-cea-30", categoria: "giftcard", quantidade: 2,
+    nome: "Gift card C&A R$ 30",
+    autor: "", tamanho: "", cor: "",
+    detalhes: "O código chega por e-mail e vale no site e nas lojas C&A.",
+    loja: "C&A", link: "https://www.cea.com.br/cartao-presente---arcos-3001701-arcos/p?skuId=2138489",
+    foto: "imagens/presentes/giftcard-cea.jpg"
+  },
+  {
+    id: "giftcard-cea-50", categoria: "giftcard", quantidade: 2,
+    nome: "Gift card C&A R$ 50",
+    autor: "", tamanho: "", cor: "",
+    detalhes: "O código chega por e-mail e vale no site e nas lojas C&A.",
+    loja: "C&A", link: "https://www.cea.com.br/cartao-presente---arcos-3001701-arcos/p?skuId=2138490",
+    foto: "imagens/presentes/giftcard-cea.jpg"
+  },
+  {
+    id: "giftcard-cea-80", categoria: "giftcard", quantidade: 2,
+    nome: "Gift card C&A R$ 80",
+    autor: "", tamanho: "", cor: "",
+    detalhes: "O código chega por e-mail e vale no site e nas lojas C&A.",
+    loja: "C&A", link: "https://www.cea.com.br/cartao-presente---arcos-3001701-arcos/p?skuId=2138491",
+    foto: "imagens/presentes/giftcard-cea.jpg"
+  },
+  {
+    id: "giftcard-cea-130", categoria: "giftcard", quantidade: 2,
+    nome: "Gift card C&A R$ 130",
+    autor: "", tamanho: "", cor: "",
+    detalhes: "O código chega por e-mail e vale no site e nas lojas C&A.",
+    loja: "C&A", link: "https://www.cea.com.br/cartao-presente---arcos-3001701-arcos/p?skuId=2138492",
+    foto: "imagens/presentes/giftcard-cea.jpg"
   }
 ];
