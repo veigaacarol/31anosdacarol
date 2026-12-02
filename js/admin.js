@@ -7,8 +7,17 @@
   var senha = sessionStorage.getItem(CHAVE_SESSAO) || "";
   var dados = null;
 
-  var nomes = {};
-  P.forEach(function (p) { nomes[p.id] = p.nome; });
+  /* Presentes com "quantidade" (ex.: gift cards) viram várias unidades: id-1, id-2... */
+  var nomes = {}, porUnidade = {}, totalUnidades = 0;
+  P.forEach(function (p) {
+    var n = Math.max(1, p.quantidade | 0);
+    for (var i = 1; i <= n; i++) {
+      var uid = n === 1 ? p.id : p.id + "-" + i;
+      nomes[uid] = n === 1 ? p.nome : p.nome + " (" + i + " de " + n + ")";
+      porUnidade[uid] = p;
+      totalUnidades++;
+    }
+  });
 
   function $(s) { return document.querySelector(s); }
   function esc(s) {
@@ -79,7 +88,7 @@
       bloco("Total de pessoas", pessoas) +
       bloco("Confirmaram", sim.length) +
       bloco("Não vão", c.length - sim.length) +
-      bloco("Presentes escolhidos", pres.length + " de " + P.length);
+      bloco("Presentes escolhidos", pres.length + " de " + totalUnidades);
 
     $("#tabela-confirmacoes").innerHTML = c.length
       ? "<table><thead><tr><th>Nome</th><th>Resposta</th><th>Pessoas</th><th>Acompanhantes</th><th>Recado</th><th>Quando</th></tr></thead><tbody>" +
@@ -135,8 +144,8 @@
   $("#csv-presentes").addEventListener("click", function () {
     var linhas = [["Presente", "Detalhes", "Loja", "Escolhido em"]];
     (dados.presentes || []).forEach(function (x) {
-      var p = P.find(function (y) { return y.id === x.presente_id; }) || {};
-      linhas.push([p.nome || x.presente_id, p.detalhes || "", p.loja || "", dataBR(x.escolhido_em)]);
+      var p = porUnidade[x.presente_id] || {};
+      linhas.push([nomes[x.presente_id] || x.presente_id, p.detalhes || "", p.loja || "", dataBR(x.escolhido_em)]);
     });
     baixarCsv("presentes-carol31.csv", linhas);
   });

@@ -509,9 +509,22 @@
     return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
   }
 
+  /* Presentes com "quantidade" (ex.: gift cards) têm várias unidades: id-1, id-2... */
+  function vagas(p) {
+    var n = Math.max(1, p.quantidade | 0);
+    if (n === 1) return [p.id];
+    var a = [];
+    for (var i = 1; i <= n; i++) a.push(p.id + "-" + i);
+    return a;
+  }
+  function livresDe(p) { return vagas(p).filter(function (v) { return !escolhidos.has(v); }); }
+  function minhasDe(p, m) { return vagas(p).filter(function (v) { return escolhidos.has(v) && !!m[v]; }); }
+
   function cardPresente(p, m) {
-    var escolhido = escolhidos.has(p.id);
-    var meu = escolhido && !!m[p.id];
+    var total = vagas(p).length, varios = total > 1;
+    var livresP = livresDe(p).length;
+    var meu = minhasDe(p, m).length > 0;
+    var escolhido = varios ? livresP === 0 || meu : livresP === 0;
     var imagem = p.foto
       ? '<img src="' + esc(p.foto) + '" alt="" loading="lazy">'
       : ic(p.icone || "presente");
@@ -521,11 +534,12 @@
     var detalhes =
       (p.autor ? '<p class="presente__autor">por ' + esc(p.autor) + "</p>" : "") +
       (info.length ? '<ul class="presente__info">' + info.join("") + "</ul>" : "") +
-      (p.detalhes ? '<p class="presente__detalhes">' + esc(p.detalhes) + "</p>" : "");
+      (p.detalhes ? '<p class="presente__detalhes">' + esc(p.detalhes) + "</p>" : "") +
+      (varios ? '<p class="presente__qtd">' + (livresP === 1 ? "1 disponível" : livresP + " de " + total + " disponíveis") + "</p>" : "");
     var comprar = '<a class="botao botao--contorno botao--pequeno" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' +
       "Comprar" + ic("externo") + '<span class="sr-only"> ' + esc(p.nome) + " na loja " + esc(p.loja) + " (abre em nova aba)</span></a>";
     var botoes;
-    if (!escolhido) {
+    if (!meu && livresP > 0) {
       botoes = '<div class="presente__botoes">' + comprar +
         '<button class="botao botao--caramelo botao--pequeno" type="button" data-acao="escolher">Vou dar este' +
         '<span class="sr-only">: ' + esc(p.nome) + "</span></button></div>";
@@ -534,11 +548,12 @@
         '<button class="botao botao--contorno botao--pequeno" type="button" data-acao="desfazer">' + ic("desfazer") +
         "Desfazer" + '<span class="sr-only"> a escolha de ' + esc(p.nome) + "</span></button></div>";
     } else {
-      botoes = '<p class="presente__aviso">Alguém já vai dar este presente.</p>';
+      botoes = '<p class="presente__aviso">' + (varios ? "Todas as unidades já foram escolhidas." : "Alguém já vai dar este presente.") + "</p>";
     }
+    var selo = varios && meu ? "Reservado para você" : "Já escolhido";
     return '<li class="presente' + (escolhido ? " escolhido" : "") + '" data-id="' + esc(p.id) + '">' +
       '<div class="presente__imagem">' +
-        (escolhido ? '<span class="selo">' + ic("check") + "Já escolhido</span>" : "") + imagem +
+        (escolhido ? '<span class="selo">' + ic("check") + selo + "</span>" : "") + imagem +
       "</div>" +
       '<div class="presente__corpo">' +
         "<h3>" + esc(p.nome) + "</h3>" + detalhes +
@@ -552,12 +567,13 @@
     var m = meus();
     var visiveis = categoriaAtual && categoriaAtual !== TODAS ? P.filter(function (p) { return p.categoria === categoriaAtual; }) : P;
     $("#lista-presentes").innerHTML = visiveis.map(function (p) { return cardPresente(p, m); }).join("");
-    var livres = P.filter(function (p) { return !escolhidos.has(p.id); }).length;
-    $("#contador-presentes span").innerHTML = "<strong>" + livres + "</strong> de " + P.length + " disponíveis";
+    function somaLivres(lista) { return lista.reduce(function (t, p) { return t + livresDe(p).length; }, 0); }
+    var totalUn = P.reduce(function (t, p) { return t + vagas(p).length; }, 0);
+    $("#contador-presentes span").innerHTML = "<strong>" + somaLivres(P) + "</strong> de " + totalUn + " disponíveis";
     $$(".categoria").forEach(function (b) {
       var id = b.getAttribute("data-categoria");
       var daCat = id === TODAS ? P : P.filter(function (p) { return p.categoria === id; });
-      var livresCat = daCat.filter(function (p) { return !escolhidos.has(p.id); }).length;
+      var livresCat = somaLivres(daCat);
       b.setAttribute("aria-pressed", String(id === categoriaAtual));
       b.querySelector(".categoria__qtd").textContent = "(" + livresCat + ")";
       b.setAttribute("aria-label", b.firstChild.textContent.trim() + ", " + livresCat + " disponíveis");
@@ -613,24 +629,30 @@
 
       try {
         if (acao === "escolher") {
+          var vaga = livresDe(presente)[0];
+          if (!vaga) throw new Error("Todas as unidades já foram escolhidas.");
           var codigo = novoCodigo();
-          var ok = await API.escolher(id, codigo);
+          var ok = await API.escolher(vaga, codigo);
           if (ok) {
-            var m = meus(); m[id] = codigo; salvarMeus(m);
-            escolhidos.add(id);
+            var m = meus(); m[vaga] = codigo; salvarMeus(m);
+            escolhidos.add(vaga);
             desenharPresentes(id, "desfazer");
             status.textContent = "Obrigada! \"" + presente.nome + "\" ficou reservado para você.";
           } else {
-            escolhidos.add(id);
+            escolhidos.add(vaga);
+            var aindaTem = livresDe(presente).length > 0;
             desenharPresentes();
-            status.textContent = "Ops! Alguém escolheu \"" + presente.nome + "\" agora há pouco. Que tal outro item?";
+            status.textContent = aindaTem
+              ? "Ops! Alguém escolheu uma unidade de \"" + presente.nome + "\" agora há pouco. Ainda tem outra: toque de novo em \"Vou dar este\"."
+              : "Ops! Alguém escolheu \"" + presente.nome + "\" agora há pouco. Que tal outro item?";
           }
         } else {
           var m2 = meus();
-          var ok2 = await API.desfazer(id, m2[id]);
-          delete m2[id]; salvarMeus(m2);
+          var minha = minhasDe(presente, m2)[0];
+          var ok2 = minha ? await API.desfazer(minha, m2[minha]) : false;
+          if (minha) { delete m2[minha]; salvarMeus(m2); }
           if (ok2) {
-            escolhidos.delete(id);
+            escolhidos.delete(minha);
             desenharPresentes(id, "escolher");
             status.textContent = "Pronto, \"" + presente.nome + "\" está disponível de novo.";
           } else {
