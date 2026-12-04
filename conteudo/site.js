@@ -14,14 +14,14 @@ window.SITE = {
 
   /* Data e hora da festa, usadas na CONTAGEM REGRESSIVA.
      Formato: ANO-MÊS-DIA T HORA:MINUTO:00 e o fuso -03:00 (Rio de Janeiro). */
-  dataFesta: "2026-12-19T17:30:00-03:00",
+  dataFesta: "2026-12-19T18:30:00-03:00",
 
   /* Como a data aparece escrita no site */
   diaSemana: "Sábado",
   dataPorExtenso: "19 de dezembro de 2026",
   dataCurta: "19/12/2026",
   dataRodape: "19/12",
-  horario: "17h30",
+  horario: "18h30",
 
   /* Local */
   nomeLocal: "Rua Álamo, nº 17",
